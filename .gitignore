@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Outputs written to the current directory
+/logs/
+/mt_bench/
+/alpaca/
+/gsm8k/
+/humaneval/
+buffer.txt
+buffer_detailed.txt
+*.jsonl
+!eagle/data/**/question.jsonl
+
+# Model / dataset caches
+.cache/
+hf_cache/
+huggingface/
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.npy
+models/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

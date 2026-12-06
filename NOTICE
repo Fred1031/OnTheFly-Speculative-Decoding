@@ -1,0 +1,71 @@
+Copyright 2025 Jiesong Liu, Brian Park, Xipeng Shen
+
+On-the-fly adaptation of speculative decoding
+Code for "A Drop-In Solution for On-the-Fly Adaptation of Speculative Decoding in
+Large Language Models" (ACL 2025).
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+-------------------------------------------------------------------------------
+specdec/: speculative decoding with a separate draft model
+-------------------------------------------------------------------------------
+Written by the authors. specdec/sampling.py and specdec/kvcache.py adapt the
+speculative sampling loop and the KV-cache wrapper of LLMSpeculativeSampling
+(https://github.com/feifeibear/LLMSpeculativeSampling), licensed under the Apache
+License, Version 2.0; both files say so in their headers.
+
+  specdec/__init__.py, specdec/run.py, specdec/benchmark.py, specdec/inference.py,
+  specdec/sampling.py, specdec/kvcache.py, specdec/utils.py, specdec/predictor.py,
+  specdec/summarize.py, specdec/requirements.txt, scripts/specdec/
+
+-------------------------------------------------------------------------------
+eagle/: on-the-fly adaptation on EAGLE-2
+-------------------------------------------------------------------------------
+Derived from EAGLE / EAGLE-2:
+  https://github.com/SafeAILab/EAGLE
+  commit 18f45c61b4e08242f0030d23858e193da8e52575
+  Copyright 2024 SafeAI Lab (SAIL)
+  Licensed under the Apache License, Version 2.0.
+
+Some files carry Apache-2.0 headers of the HuggingFace Transformers code they are based
+on (e.g. "Copyright 2022 EleutherAI and the HuggingFace Inc. team" in
+eagle/model/cnets.py); those headers are kept.
+
+The MT-Bench questions in eagle/data/mt_bench/question.jsonl are from FastChat
+(https://github.com/lm-sys/FastChat), licensed under the Apache License, Version 2.0.
+
+Files from EAGLE, unchanged:
+  eagle/__init__.py, eagle/model/__init__.py, eagle/evaluation/__init__.py,
+  eagle/model/choices.py, eagle/model/configs.py, eagle/model/kv_cache.py,
+  eagle/data/mt_bench/question.jsonl
+
+Files from EAGLE, modified (marked "Modified from EAGLE" in the file header):
+  eagle/model/ea_model.py
+      EaModel gains the on-the-fly tree-depth methods: window_scheduler (Method 1),
+      dynamic_speculative_sampling (Method 2), dynamic_speculative_sampling_history
+      (Method 3) and reinforcement_learning (Method 4); eagenerate takes the tree depth
+      as max_gamma and returns accepted/drafted token counts.
+  eagle/model/ea_model_detailed_analysis.py
+      Variant of ea_model.py that records per-call drafting and verification time.
+  eagle/model/cnets.py, eagle/model/utils.py
+      The draft-tree depth is passed per call to Model.topK_genrate.
+  eagle/model/modeling_llama_kv.py, eagle/model/modeling_qwen2_kv.py,
+  eagle/model/modeling_mixtral_kv.py, eagle/model/utils_c.py
+      Comment changes only.
+  eagle/evaluation/gen_ea_answer_{llama2chat,vicuna,llama3chat}.py
+      --mode, --depth, -w/-a, --detailed-latency, --no-warmup; acceptance rates and
+      throughput summary written to buffer.txt.
+  eagle/evaluation/gen_baseline_answer_{llama2chat,vicuna,llama3chat}.py
+      Question subsets, output paths, default model IDs.
+  eagle/evaluation/speed.py
+      Throughput ratio of a speculative run and a baseline run.
+  eagle/example.py
+      Usage example from the EAGLE README.
+
+Files added for the EAGLE-2 integration:
+  eagle/model/predictor.py (Q-learning agent for --mode rl), eagle/requirements.txt,
+  scripts/eagle/, tests/
+
+-------------------------------------------------------------------------------
+Repository files
+-------------------------------------------------------------------------------
+  README.md, NOTICE, LICENSE, .gitignore
